@@ -41,6 +41,13 @@ open "http://localhost:8080/?wasmbase=/resources/wasm"
 Game *data* (the `data/` block store) is still read from `assets`/`UEW_ASSET_BASE`; see
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md). Hosting your own data store is outside this repository.
 
+## Deploying (Vercel / any static host)
+
+`vercel.json` runs `npm run build:site`, which writes `dist/` (index.html, `src/`, `build/game.js`) and serves it with the
+COOP/COEP headers the game needs (cross-origin isolation). Without `vercel.json`, Vercel serves `public/` and the site is empty.
+The deployed page still loads the WASM parts and game data from the remote origins in `config.js` unless you override them;
+resources you host yourself must send `Cross-Origin-Resource-Policy: cross-origin` (or CORS) because of COEP `require-corp`.
+
 ## Documentation
 
 [AGENTS.md](AGENTS.md) (start here if you are an AI agent) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·

@@ -26,7 +26,7 @@ if (sha256(glue) !== JSON.parse(read("config/provenance.json")).glueSha256) bad(
 try { new Script(glue.toString("utf8"), { filename: "game.js" }); } catch (e) { bad("assembled game.js has a syntax error: " + e.message); }
 
 // 3. markdown links resolve
-const walk = (d, acc = []) => { for (const n of readdirSync(d)) { if (["node_modules", ".git", "build", "resources"].includes(n)) continue; const f = join(d, n); statSync(f).isDirectory() ? walk(f, acc) : acc.push(f); } return acc; };
+const walk = (d, acc = []) => { for (const n of readdirSync(d)) { if (["node_modules", ".git", "build", "dist", "resources"].includes(n)) continue; const f = join(d, n); statSync(f).isDirectory() ? walk(f, acc) : acc.push(f); } return acc; };
 const files = walk(root);
 for (const f of files.filter((x) => x.endsWith(".md"))) {
   for (const m of readFileSync(f, "utf8").matchAll(/\]\(((?!https?:|#|mailto:)[^)\s]+)\)/g)) {
