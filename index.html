@@ -1,340 +1,84 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RL Webport - Resource Downloader</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
-<style>
-*{box-sizing:border-box}
-body{
-    margin:0;
-    padding:25px;
-    background:#09090d;
-    color:#eee;
-    font-family:Arial,sans-serif;
-}
-.container{
-    max-width:750px;
-    margin:auto;
-    background:#121219;
-    border:1px solid #292938;
-    border-radius:15px;
-    padding:22px;
-}
-h1{font-size:23px}
-p{color:#aaa;font-size:14px}
-button{
-    width:100%;
-    padding:14px;
-    margin-top:12px;
-    border:0;
-    border-radius:8px;
-    background:#7545e8;
-    color:white;
-    font-size:15px;
-    font-weight:bold;
-}
-button:disabled{opacity:.5}
-.progress{
-    height:9px;
-    background:#292938;
-    border-radius:10px;
-    overflow:hidden;
-    margin-top:15px;
-}
-#bar{
-    height:100%;
-    width:0%;
-    background:#9b70ff;
-    transition:width .2s;
-}
-#status{margin-top:15px;font-size:13px}
-#log{
-    margin-top:15px;
-    padding:12px;
-    background:#09090d;
-    border-radius:8px;
-    height:300px;
-    overflow:auto;
-    font-size:12px;
-    line-height:1.7;
-    overflow-wrap:anywhere;
-}
-.ok{color:#65d99a}
-.error{color:#ff7777}
-.info{color:#a98aff}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rocket League web port (unofficial)</title>
+  <link rel="icon" href="https://cdn.jsdelivr.net/gh/squidward5/rl-webport@favicon-v1/favicon.ico">
+  <style>
+    /* Clarity City (variable, 100-900); loaded from the jsDelivr mirror (licence to be confirmed: see docs/LEGAL.md) */
+    @font-face { font-family: "Clarity City"; font-style: normal; font-weight: 100 900; font-display: swap;
+                 src: url("https://cdn.jsdelivr.net/gh/squidward5/rl-webport@font-v1/fonts/clarity-city-var.woff2") format("woff2"); }
+    :root { color-scheme: dark; }
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    canvas { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1280 / 720; width: 100%; height: auto; outline: none; }
+    @media (min-aspect-ratio: 1280 / 720) { canvas { width: auto; height: 100%; } }
+    #status { position: fixed; left: 16px; bottom: 12px; font: 13px "Clarity City", system-ui, sans-serif; color: #9a9a9a; pointer-events: none; }
+    #fps { position: fixed; left: 8px; top: 6px; font: 600 13px ui-monospace, Consolas, monospace; color: #e8e8e8; background: #000a;
+           padding: 2px 6px; border-radius: 4px; pointer-events: none; display: none; }
+    #account { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, #10213f 0%, #000 70%);
+               font: 15px "Clarity City", system-ui, sans-serif; color: #e8eefc; z-index: 10;
+               -webkit-font-smoothing: antialiased; }
+    #account .card { width: min(360px, calc(100vw - 32px)); padding: 28px 24px; border-radius: 12px; background: #0c1730e6;
+                     border: 1px solid #2c4a80; box-shadow: 0 10px 40px #0008; display: grid; gap: 12px; }
+    #account h1 { margin: 0; font-size: 20px; font-weight: 650; }
+    #account label { font-size: 13px; color: #9fb3d9; }
+    #account input { font: inherit; padding: 10px 12px; border-radius: 8px; border: 1px solid #36598f; background: #050c1a; color: inherit; outline: none; }
+    #account input:focus { border-color: #4f8dff; }
+    #account .skip { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: #c9d8f5;
+                     line-height: 1.35; cursor: pointer; }
+    #account .skip input { flex: none; width: 16px; height: 16px; margin: 2px 0 0; padding: 0; border: 0;
+                           background: none; accent-color: #4f8dff; }
+    #account button { font: inherit; font-weight: 600; padding: 10px; border-radius: 8px; border: 0; background: #2f6fe8; color: #fff; cursor: pointer; }
+    #account button:disabled { background: #2a3a5c; color: #8193b6; cursor: default; }
+    #account .hint { min-height: 1em; font-size: 12px; color: #ff9b8a; }
+    #account .id { font-size: 12px; color: #6f83a8; }
+    #account section { display: grid; gap: 10px; }
+    #account [hidden] { display: none !important; }
+    #account button.plain { background: transparent; border: 1px solid #36598f; color: #c9d8f5; }
+    #account button.quick { background: #1f9d55; }
+    #account .note { font-size: 12px; color: #8ea2c8; line-height: 1.4; }
+    #account .notice { font-size: 12px; color: #b9c7e3; line-height: 1.45; padding: 10px 12px; border-radius: 8px; background: #050c1a; border: 1px solid #2c4a80; }
+    #account .note a, #account a.link { color: #8fb6ff; }
+    #account a.link { font-size: 13px; justify-self: start; }
+    #account .row { display: flex; justify-content: space-between; gap: 12px; }
+    #account ol { margin: 0; padding-left: 18px; font-size: 13px; color: #c9d8f5; line-height: 1.5; }
+  </style>
 </head>
-
 <body>
-<div class="container">
-    <h1>RL Webport Downloader</h1>
-    <p>Descarga los recursos y empaquétalos en un único archivo ZIP.</p>
-
-    <div id="status">Preparado para descargar.</div>
-
-    <div class="progress">
-        <div id="bar"></div>
+  <canvas id="canvas" width="1280" height="720" tabindex="0"></canvas>
+  <div id="status">Loading…</div>
+  <div id="fps"></div>
+  <form id="account" autocomplete="off">
+    <div class="card">
+      <h1>Rocket League web port</h1>
+      <div class="notice">Unofficial, non-commercial fan project. Not affiliated with, endorsed by or connected to Psyonix
+        or Epic Games. Rocket League is a trademark of Psyonix LLC.<br>This site never asks for a password, a sign-in or
+        any account details: just pick a name and play.</div>
+      <label for="player-name">Player name</label>
+      <input id="player-name" maxlength="20" spellcheck="false" placeholder="Your name">
+      <label class="skip"><input id="skip-intro" type="checkbox"> Skip the intro and go straight to the main menu</label>
+      <button type="submit" data-play>Play</button>
+      <div class="hint"></div>
+      <div class="id"></div>
     </div>
-
-    <button id="start">DOWNLOAD ALL AS ZIP</button>
-
-    <div id="log"></div>
-</div>
-
-<script>
-"use strict";
-
-const resources = [
-    // Favicon and fonts
-    ["favicon/favicon.ico",
-     "https://cdn.jsdelivr.net/gh/squidward5/rl-webport@favicon-v1/favicon.ico"],
-
-    ["fonts/clarity-city-var.woff2",
-     "https://cdn.jsdelivr.net/gh/squidward5/rl-webport@font-v1/fonts/clarity-city-var.woff2"],
-
-    // Media
-    ["media/port-by.mp4",
-     "https://cdn.jsdelivr.net/gh/squidward5/rl-webport@media-v1/port-by.mp4"],
-
-    ["media/rocketwasm-logo.png",
-     "https://cdn.jsdelivr.net/gh/squidward5/rl-webport@media-v1/rocketwasm-logo.png"],
-
-    ["media/uew-out.js",
-     "https://cdn.jsdelivr.net/gh/squidward5/rl-webport@media-v1/uew-out.js"],
-
-    // Additional resources
-    ["portfolio/index.html",
-     "https://squidward5.github.io/zays-portfolio"],
-
-    ["workers/mm",
-     "https://rl-gw-k7q2x9.tenneymauzy.workers.dev/mm"],
-
-    ["workers/root",
-     "https://rl-gw-k7q2x9.tenneymauzy.workers.dev/"],
-
-    ["r2/root",
-     "https://pub-b14bfbc58a3a4e4cadd0d6491f2db5dd.r2.dev"],
-
-    // WASM compressed chunks - COOP C21 A
-    ...Array.from({length:7},(_,i)=>[
-        `wasm/game.wasm.${i}.gz`,
-        `https://cdn.jsdelivr.net/gh/squidward5/rl-webport@coop-c21-a/r2-gz-c21/game.wasm.${i}.gz`
-    ]),
-
-    // WASM compressed chunks - COOP C21 B
-    ...Array.from({length:7},(_,i)=>[
-        `wasm/game.wasm.${i+7}.gz`,
-        `https://cdn.jsdelivr.net/gh/squidward5/rl-webport@coop-c21-b/r2-gz-c21/game.wasm.${i+7}.gz`
-    ]),
-
-    // Documentation and references
-    ["references/utf8-wikipedia.html",
-     "http://en.wikipedia.org/wiki/UTF-8#Description"],
-
-    ["references/emscripten-preamble.html",
-     "http://kripken.github.io/emscripten-site/docs/api_reference/preamble.js.html"],
-
-    ["references/tzset.html",
-     "http://pubs.opengroup.org/onlinepubs/009695399/functions/tzset.html"],
-
-    ["references/server-file.html",
-     "http://server.com/file.html:4324:12"],
-
-    ["references/server-port.html",
-     "http://server.com:4324:12"],
-
-    ["references/site.html",
-     "http://site.com/etc/etc"],
-
-    ["references/utf-bom.html",
-     "http://unicode.org/faq/utf_bom.html#utf16-3"],
-
-    ["references/bugzilla-1328882.html",
-     "https://bugzil.la/1328882"],
-
-    ["references/bugzilla-762556.html",
-     "https://bugzil.la/762556"],
-
-    ["references/date-timezone-offset.html",
-     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTimezoneOffset"],
-
-    ["references/wasm-promise-integration.html",
-     "https://github.com/WebAssembly/js-promise-integration/issues/11"],
-
-    ["references/emscripten-18200.html",
-     "https://github.com/emscripten-core/emscripten/issues/18200"],
-
-    ["references/emscripten-23697.html",
-     "https://github.com/emscripten-core/emscripten/issues/23697"],
-
-    ["references/emscripten-1555.html",
-     "https://github.com/emscripten-core/emscripten/pull/1555"],
-
-    ["references/emscripten-16917.html",
-     "https://github.com/emscripten-core/emscripten/pull/16917"],
-
-    ["references/closure-3193.html",
-     "https://github.com/google/closure-compiler/issues/3193"],
-
-    ["references/closure-3913.html",
-     "https://github.com/google/closure-compiler/pull/3913"],
-
-    ["references/rfc3629.html",
-     "https://tools.ietf.org/html/rfc3629"],
-
-    ["references/rfc2279.txt",
-     "https://www.ietf.org/rfc/rfc2279.txt"]
-];
-
-// URLs que necesitan información adicional.
-const unresolved = [
-    "https://raw.githubusercontent.com/squidward5/rl-webport/$1/",
-    "https://cdn.jsdelivr.net/gh/squidward5/rl-webport@...",
-    "https://pub-b14bfbc58a3a4e4cadd0d6491f2db5dd.r2.dev (listado completo del bucket no especificado)"
-];
-
-const log = document.getElementById("log");
-const bar = document.getElementById("bar");
-const status = document.getElementById("status");
-const button = document.getElementById("start");
-
-function write(message,type="info"){
-    const line=document.createElement("div");
-    line.className=type;
-    line.textContent=message;
-    log.appendChild(line);
-    log.scrollTop=log.scrollHeight;
-}
-
-async function downloadResource(url){
-    const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),120000);
-
-    try{
-        const response=await fetch(url,{
-            method:"GET",
-            mode:"cors",
-            credentials:"omit",
-            signal:controller.signal
-        });
-
-        if(!response.ok){
-            throw new Error(`HTTP ${response.status}`);
-        }
-
-        return await response.arrayBuffer();
-    }finally{
-        clearTimeout(timeout);
-    }
-}
-
-async function start(){
-    if(typeof JSZip==="undefined"){
-        write("JSZip no está disponible. Comprueba tu conexión.","error");
-        return;
-    }
-
-    button.disabled=true;
-    log.innerHTML="";
-    bar.style.width="0%";
-
-    const zip=new JSZip();
-    const failed=[];
-    let completed=0;
-
-    write(`Iniciando: ${resources.length} recursos.`);
-
-    // Descargas limitadas para evitar saturar el navegador.
-    const concurrency=4;
-    let index=0;
-
-    async function worker(){
-        while(index<resources.length){
-            const current=index++;
-            const [path,url]=resources[current];
-
-            try{
-                write(`[${current+1}/${resources.length}] Descargando ${path}`);
-
-                const data=await downloadResource(url);
-                zip.file(path,data);
-
-                write(`OK: ${path} (${data.byteLength} bytes)`,"ok");
-            }catch(error){
-                failed.push({path,url,error:error.message});
-                write(`ERROR: ${path} - ${error.message}`,"error");
-            }
-
-            completed++;
-            const percent=Math.round(completed/resources.length*100);
-            bar.style.width=percent+"%";
-
-            status.textContent=
-                `Procesados ${completed}/${resources.length} | ${percent}%`;
-        }
-    }
-
-    try{
-        await Promise.all(
-            Array.from(
-                {length:Math.min(concurrency,resources.length)},
-                ()=>worker()
-            )
-        );
-
-        zip.file("DOWNLOAD_REPORT.txt",[
-            "RL WEBPORT RESOURCE DOWNLOAD",
-            `Date: ${new Date().toISOString()}`,
-            `Total: ${resources.length}`,
-            `Failed: ${failed.length}`,
-            "",
-            "FAILED RESOURCES:",
-            ...failed.map(x=>`${x.path}\n${x.url}\n${x.error}\n`),
-            "",
-            "UNRESOLVED URLS:",
-            ...unresolved
-        ].join("\n"));
-
-        status.textContent="Generando ZIP...";
-
-        const blob=await zip.generateAsync({
-            type:"blob",
-            compression:"STORE"
-        },metadata=>{
-            bar.style.width=metadata.percent+"%";
-            status.textContent=
-                `Generando ZIP: ${metadata.percent.toFixed(1)}%`;
-        });
-
-        const objectURL=URL.createObjectURL(blob);
-        const link=document.createElement("a");
-
-        link.href=objectURL;
-        link.download="RL-Webport-Resources.zip";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
-        setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
-
-        status.textContent=
-            `Finalizado. ${resources.length-failed.length} descargados, ${failed.length} fallidos.`;
-
-        write("ZIP generado correctamente.","ok");
-
-    }catch(error){
-        status.textContent="Error generando el ZIP.";
-        write(error.message,"error");
-    }finally{
-        button.disabled=false;
-    }
-}
-
-button.addEventListener("click",start);
-</script>
+  </form>
+  <script src="src/core/config.js"></script>
+  <script src="src/bootstrap/platform-flags.js"></script>
+  <script src="src/bootstrap/fps-counter.js"></script>
+  <script src="src/bootstrap/frame-pump.js"></script>
+  <script src="src/runtime/lazy-shaders.js"></script>
+  <script src="src/loader/wasm-loader.js"></script>
+  <script src="src/bootstrap/gpu-detect.js"></script>
+  <script src="src/bootstrap/boot.js"></script>
+  <script src="src/runtime/filter-content-patch.js"></script>
+  <script src="src/bootstrap/splash.js"></script>
+  <script src="src/networking/rtc.js"></script>
+  <script src="src/networking/net.js"></script>
+  <script src="src/networking/menu-population.js"></script>
+  <script src="src/networking/population.js"></script>
+  <script src="src/networking/online.js"></script>
+  <script src="src/bootstrap/intro.js"></script>
+  <script src="src/bootstrap/account.js"></script>
 </body>
 </html>

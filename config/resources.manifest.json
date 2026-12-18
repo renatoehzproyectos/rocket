@@ -1,0 +1,123 @@
+{
+  "format": "gzip fragments of ONE WebAssembly binary; concatenate decompressed parts in index order",
+  "magicFirstPart": "0061736d01000000",
+  "partCount": 14,
+  "rawBytesTotal": 332985762,
+  "rawSha256Total": "be30290cd4beb0fcdb38b4262f5a4b6f194ffadc28477395a4e803bdce6c5af4",
+  "fullPartSize": 25165824,
+  "parts": [
+    {
+      "index": 0,
+      "file": "game.wasm.0.gz",
+      "gzBytes": 4478472,
+      "gzSha256": "b1b86bd81cc17abc114df564b6373df0f8ec396a02c03bdd38025713bb0ca9f2",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 1,
+      "file": "game.wasm.1.gz",
+      "gzBytes": 4796147,
+      "gzSha256": "8b88fe4c247604e341e15b60c2abd5c9c37f572944b441d0643bb481b7c725d0",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 2,
+      "file": "game.wasm.2.gz",
+      "gzBytes": 4888605,
+      "gzSha256": "034886f73f5eb9a07da6b68739bfb421d11145cf326de4c4e02b45ac57a1aab5",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 3,
+      "file": "game.wasm.3.gz",
+      "gzBytes": 4379666,
+      "gzSha256": "87dc2cb5a7e28cc808c8dcb00f2867473e7bbe41bc716f516d5ffac3555d84c5",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 4,
+      "file": "game.wasm.4.gz",
+      "gzBytes": 5467676,
+      "gzSha256": "c736eb94c7d0a5eeff23f3b8adcb1a6e13363b4b8e58341183553d0b413b6d6b",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 5,
+      "file": "game.wasm.5.gz",
+      "gzBytes": 4851001,
+      "gzSha256": "09176cb693dac61d68f9457d7445ad02f6984e133b7276ab5ecb66e9799c7017",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 6,
+      "file": "game.wasm.6.gz",
+      "gzBytes": 5106816,
+      "gzSha256": "10fca389a2bc3c5b26ec82e0177153a77e96481b203a5bea31734b337ffb38d1",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-a"
+    },
+    {
+      "index": 7,
+      "file": "game.wasm.7.gz",
+      "gzBytes": 4410330,
+      "gzSha256": "99ed655ebe29ea4b04701633b63726d76b6a42279a3fef6aa1e5dd3ec8426dc6",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-b"
+    },
+    {
+      "index": 8,
+      "file": "game.wasm.8.gz",
+      "gzBytes": 5254691,
+      "gzSha256": "7c105e84f6831f422ee3d761c8ac7172f70531545b4ec9947ad0c3d91eaaa7cb",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-b"
+    },
+    {
+      "index": 9,
+      "file": "game.wasm.9.gz",
+      "gzBytes": 4461107,
+      "gzSha256": "ed556dd3c489536f9a4085eaea97b91cb57f71febd6c7749f595185cb9842202",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-b"
+    },
+    {
+      "index": 10,
+      "file": "game.wasm.10.gz",
+      "gzBytes": 4410518,
+      "gzSha256": "d7989e3a82823d1682b7896afaed104015f450936dfa2996d6a823d9ea3964a7",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-b"
+    },
+    {
+      "index": 11,
+      "file": "game.wasm.11.gz",
+      "gzBytes": 4695431,
+      "gzSha256": "9df954d606cb6b7357089f852635207961bb830ca021995fdbfe6bda42a5d515",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-b"
+    },
+    {
+      "index": 12,
+      "file": "game.wasm.12.gz",
+      "gzBytes": 5370992,
+      "gzSha256": "5a5e5702da836e3176cb15d3f0eb0a6e2650d8ffc125125559ddb934c385449f",
+      "rawBytes": 25165824,
+      "publishedTag": "coop-c21-b"
+    },
+    {
+      "index": 13,
+      "file": "game.wasm.13.gz",
+      "gzBytes": 635051,
+      "gzSha256": "487e5e74830ccb67ad48e1d249d2cde0b4caf2ecffac92435737c96ee0bb3e40",
+      "rawBytes": 5830050,
+      "publishedTag": "coop-c21-b"
+    }
+  ],
+  "redistribution": "NOT ESTABLISHED. These parts are compiled from Rocket League (Psyonix/Epic). Do not commit them; see docs/LEGAL.md."
+}

@@ -1,0 +1,8 @@
+node_modules/
+build/
+# Proprietary / unclear-rights payloads are user-provided and must never be committed (docs/LEGAL.md)
+resources/
+*.wasm
+*.wasm.*.gz
+*.bin
+.DS_Store

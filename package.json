@@ -1,0 +1,16 @@
+{
+  "name": "rocket-league-webport",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Infrastructure repository for the unofficial Rocket League WebAssembly webport (no proprietary payloads included).",
+  "type": "commonjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build-game.mjs --verify",
+    "check": "node scripts/check.mjs",
+    "verify:resources": "node scripts/verify-resources.mjs",
+    "test": "node scripts/build-game.mjs --verify && node --test \"tests/*.test.cjs\"",
+    "dev": "node scripts/build-game.mjs --verify && node scripts/dev-server.mjs",
+    "validate": "npm run check && npm test"
+  }
+}

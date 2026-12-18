@@ -1,0 +1,22 @@
+{
+  "_comment": "Classic scripts, executed in this order. index.html and scripts/check.mjs both follow it; the order is load-bearing (see AGENTS.md).",
+  "scripts": [
+      "src/core/config.js",
+      "src/bootstrap/platform-flags.js",
+      "src/bootstrap/fps-counter.js",
+      "src/bootstrap/frame-pump.js",
+      "src/runtime/lazy-shaders.js",
+      "src/loader/wasm-loader.js",
+      "src/bootstrap/gpu-detect.js",
+      "src/bootstrap/boot.js",
+      "src/runtime/filter-content-patch.js",
+      "src/bootstrap/splash.js",
+      "src/networking/rtc.js",
+      "src/networking/net.js",
+      "src/networking/menu-population.js",
+      "src/networking/population.js",
+      "src/networking/online.js",
+      "src/bootstrap/intro.js",
+      "src/bootstrap/account.js"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "originalIndexHtml": {
+    "file": "index.html (single-file build, make-single-file.py 'single-file-jsdelivr' variant)",
+    "sha256": "4788e6a8e6cd5aced7e534ce4e1cc54bbf6679a5249b7afce950d0aa85267a3f",
+    "bytes": 506210,
+    "lines": 12111
+  },
+  "notes": "Recorded so tools/extract_from_single_file.py refuses to run against a different build.",
+  "glueSha256": "a881702bf64e148f6897585e11ac11ae9ce58bcc6e8a3d8ebfe5de36a5111f6b",
+  "glueSource": "original index.html lines 67-9817 (<script type=text/plain id=uew-game>)"
+}
